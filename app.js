@@ -8,12 +8,12 @@ const services = [
   {id:'head-shoulder',name:'Head & Shoulder Massage',description:'Release the day’s tension. A focused moment of calm for head and shoulders.',duration:30,category:'massage',icon:'massage'},
   {id:'back-massage',name:'Relaxing Back Massage',description:'Unwind, ease tightness, and leave with a little less on your shoulders.',duration:45,category:'massage',icon:'leaf'}
 ];
-// All profile details below are demo content. Replace alongside assets before launch.
+// User-provided profile details; photos remain replaceable placeholders.
 const staff = [
-  {id:'mohammad',name:'Mohammad',role:'Barber',category:'barber',bio:'An eye for balance and a careful approach to the details that make a cut your own.',experience:8,age:29,country:'Iran',specialty:'Classic cuts & scissor work',photo:'mohammad.jpg'},
-  {id:'abdullah',name:'Abdullah',role:'Barber',category:'barber',bio:'Clean lines, seamless blends, and a fresh finish that works beyond the chair.',experience:6,age:28,country:'Oman',specialty:'Skin fades & modern styling',photo:'abdullah.jpg'},
-  {id:'ali',name:'Ali',role:'Barber',category:'barber',bio:'A thoughtful listener with a steady hand for precise shaping and considered grooming.',experience:7,age:30,country:'Iran',specialty:'Beard shaping & sharp contours',photo:'ali.jpg'},
-  {id:'amir',name:'Amir',role:'Massage Therapist',category:'massage',bio:'A calm presence and an attentive approach, with each session shaped around your comfort.',experience:5,age:31,country:'Iran',specialty:'Back, head & shoulder relaxation',photo:'amir.jpg'}
+  {id:'mohammad',name:'Mohammad',role:'Barber',category:'barber',experience:6,specialty:'Fades & Modern Cuts',photo:'mohammad.jpg'},
+  {id:'abdullah',name:'Abdullah',role:'Barber',category:'barber',experience:5,specialty:'Classic & Scissor Cuts',photo:'abdullah.jpg'},
+  {id:'ali',name:'Ali',role:'Barber',category:'barber',experience:4,specialty:'Beard Styling & Skin Fades',photo:'ali.jpg'},
+  {id:'amir',name:'Amir',role:'Massage Therapist',category:'massage',experience:5,specialty:'Sports & Relaxation Massage',photo:'amir.jpg'}
 ];
 const paths = {
   scissors:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="21" r="3"/><path d="m8.5 8.5 16 15M8.5 19.5 25 4M15 14l10 10"/>',
@@ -30,7 +30,7 @@ const serviceSelect=document.querySelector('#service');
 const staffSelect=document.querySelector('#staff-member');
 const timeSelect=document.querySelector('#time');
 document.querySelector('#service-grid').innerHTML=services.map(s=>`<button class="service-card" type="button" data-service="${s.id}" aria-label="Choose ${s.name}"><span class="service-icon">${icon(s.icon)}</span><h3>${s.name}</h3><p>${s.description}</p><span class="duration">${s.duration} MINUTES</span></button>`).join('');
-document.querySelector('#team-grid').innerHTML=staff.map(s=>`<button class="team-card" type="button" data-staff="${s.id}" aria-pressed="false" aria-label="Highlight ${s.name}, ${s.role}"><div class="portrait"><img src="assets/${s.photo}" alt="Illustrative portrait for ${s.name}; replace with actual staff photo" loading="lazy"><span class="role-tag">${s.role}</span></div><div class="team-info"><h3>${s.name}</h3><p>${s.bio}</p><div class="team-meta"><span>${s.experience} years’ experience</span><span>Age ${s.age}</span><span>${s.country}</span></div><span class="specialty">${s.specialty}</span><span class="selection-hint">CLICK TO HIGHLIGHT</span></div></button>`).join('');
+document.querySelector('#team-grid').innerHTML=staff.map(s=>`<button class="team-card" type="button" data-staff="${s.id}" aria-pressed="false" aria-label="Highlight ${s.name}, ${s.role}"><div class="portrait"><img src="assets/${s.photo}" alt="Illustrative portrait for ${s.name}; replace with actual staff photo" loading="lazy" width="600" height="900"></div><div class="team-info"><h3>${s.name}</h3><span class="staff-role">${s.role}</span><p class="specialty">${s.specialty}</p><span class="team-meta">${s.experience} Years Experience</span></div></button>`).join('');
 services.forEach(s=>serviceSelect.add(new Option(s.name,s.id)));
 function updateStaff(){
   const previous=staffSelect.value;
@@ -77,7 +77,7 @@ document.querySelectorAll('.service-card').forEach(card=>card.addEventListener('
   document.querySelector('#booking').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }));
 const teamCards=[...document.querySelectorAll('.team-card')];
-function highlight(card){teamCards.forEach(c=>{const selected=c===card;c.classList.toggle('is-selected',selected);c.setAttribute('aria-pressed',String(selected));c.querySelector('.selection-hint').textContent=selected?'A LITTLE MORE PERSONAL':'CLICK TO HIGHLIGHT';});}
+function highlight(card){teamCards.forEach(c=>{const selected=c===card;c.classList.toggle('is-selected',selected);c.setAttribute('aria-pressed',String(selected));});}
 teamCards.forEach(card=>card.addEventListener('click',()=>highlight(card.classList.contains('is-selected')?null:card)));
 document.addEventListener('click',event=>{if(!event.target.closest('.team-card'))highlight(null);});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')highlight(null);});
